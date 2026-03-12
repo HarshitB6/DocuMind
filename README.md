@@ -1,115 +1,195 @@
-# 📖 PDF Q&A Chatbot using Streamlit & Hugging Face API
+# 📄 Multi-PDF AI Chatbot (RAG)
 
-## 🚀 Overview
-This project is a **PDF-based Q&A chatbot** built with **Streamlit**, **FAISS** for similarity search, and **Hugging Face Inference API** for generating answers. Users can upload a **PDF file**, ask questions about its content, and receive answers using an **LLM (e.g., Mistral-7B, Falcon-7B, Llama-3, etc.)**.
+An AI-powered document assistant that allows users to upload **multiple PDFs** and ask questions about their content.
 
----
-
-## 🎯 Features
-✅ **Upload PDFs** & extract text + tables 📄  
-✅ **Vector search with FAISS** for retrieving relevant text 🔍  
-✅ **Generate answers using Hugging Face Inference API** 🤖  
-✅ **Streamlit UI for easy interaction** 🖥️  
-✅ **Supports any Hugging Face text generation model** 🔄  
+The system uses **Retrieval-Augmented Generation (RAG)** with **ChromaDB vector search and a Large Language Model** to provide accurate answers grounded in the uploaded documents.
 
 ---
 
-## 🛠️ Installation
+# 🚀 Features
 
-### **1️⃣ Clone the Repository**
-```bash
-git clone https://github.com/ShubhamMandowara/llm_rag.git
-cd pdf-qna-chatbot
+✅ Upload and query **multiple PDFs simultaneously**
+✅ Extracts **text and tables** from documents
+✅ **Semantic search using embeddings**
+✅ **ChromaDB vector database** for fast retrieval
+✅ **Source citation from the PDF** for transparency
+✅ **ChatGPT-style conversational interface**
+✅ **Supports HuggingFace models or local LLMs**
+
+---
+
+# 🧠 Architecture
+
+```
+User Uploads PDFs
+        ↓
+Text + Table Extraction
+        ↓
+Document Chunking
+        ↓
+Embeddings (Sentence Transformers)
+        ↓
+ChromaDB Vector Database
+        ↓
+Semantic Retrieval
+        ↓
+LLM (Mistral / Local Model)
+        ↓
+Answer + Source Context
 ```
 
-### **2️⃣ Create a Virtual Environment**
-```bash
+This architecture follows the **Retrieval-Augmented Generation (RAG)** paradigm widely used in modern AI document assistants.
+
+---
+
+# 🛠️ Tech Stack
+
+**Frontend**
+
+* Streamlit
+
+**AI / NLP**
+
+* Sentence Transformers
+* LangChain
+* Hugging Face Hub
+* Local LLM support
+
+**Vector Database**
+
+* ChromaDB
+
+**PDF Processing**
+
+* PyMuPDF
+* pdfplumber
+
+**Other Tools**
+
+* FAISS (optional fallback)
+* NumPy
+* Python
+
+---
+
+# ⚙️ Installation
+
+## 1️⃣ Clone the Repository
+
+```
+git clone https://github.com/YOUR_USERNAME/pdf-ai-chatbot.git
+cd pdf-ai-chatbot
+```
+
+---
+
+## 2️⃣ Create a Virtual Environment
+
+```
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-### **3️⃣ Install Dependencies**
-```bash
+Activate it:
+
+### Windows
+
+```
+venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```
 pip install -r requirements.txt
 ```
 
 ---
 
-## 🔑 Set Up Hugging Face API Token
-1. Get your API token from [Hugging Face Tokens](https://huggingface.co/settings/tokens).
-2. When running the Streamlit app, enter the API token in the provided input field.
-3. Or, store it in **Streamlit secrets** by adding to `.streamlit/secrets.toml`:
-   ```toml
-   [secrets]
-   HUGGINGFACEHUB_API_TOKEN = "your_token_here"
-   ```
+# ▶️ Running the Application
 
----
+Start the Streamlit app:
 
-## 🎯 Usage
-
-### **Run the Streamlit App**
-```bash
+```
 streamlit run app.py
 ```
 
-### **How It Works**
-1️⃣ **Upload a PDF** to extract text & tables.  
-2️⃣ **FAISS retrieves relevant text chunks** from the document.  
-3️⃣ **Hugging Face Inference API** generates an answer based on context.  
-4️⃣ **Streamlit UI displays the answer.** 🎉  
+The application will open at:
 
----
-
-## 🏗️ Project Structure
 ```
-📂 pdf-qna-chatbot
-│── app.py              # Main Streamlit app
-│── requirements.txt    # Required dependencies
-│── secrets.toml         # Streamlit config folder (for secrets)
+http://localhost:8501
 ```
 
 ---
 
-## 📌 Example Models (Change in `app.py`)
-- **Mistral-7B**: `mistralai/Mistral-7B-Instruct`
-- **Llama-3**: `meta-llama/Llama-3-8B`
-- **Falcon-7B**: `tiiuae/falcon-7b-instruct`
+# 🔑 Hugging Face API Key
 
-To change the model, update:
-```python
-HF_MODEL = "mistralai/Mistral-7B-Instruct"  # Change to your preferred model
+To use hosted models, add your Hugging Face API key in the sidebar.
+
+You can generate one here:
+
+https://huggingface.co/settings/tokens
+
+---
+
+# 📂 Project Structure
+
+```
+pdf-ai-chatbot
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── data/
+│
+└── venv/
 ```
 
 ---
 
-## 🛠️ Troubleshooting
-### **1️⃣ Model Not Found / API Issues**
-- Ensure your **Hugging Face API token** is correct.
-- Check if the model is **public** and supports the **Inference API**.
-- Try testing API manually:
-  ```bash
-  curl -H "Authorization: Bearer your_api_token" https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct
-  ```
+# 💡 Example Workflow
 
-### **2️⃣ FAISS Index Not Working**
-- Ensure FAISS is installed:
-  ```bash
-  pip install faiss-cpu  # Or faiss-gpu if using CUDA
-  ```
+1. Upload multiple PDF documents
+2. Ask questions such as:
 
-### **3️⃣ Streamlit Not Running**
-- Restart the app after setting environment variables:
-  ```bash
-  streamlit run app.py
-  ```
+```
+"What is the main conclusion of the paper?"
+```
+
+3. The system:
+
+* finds relevant document chunks
+* retrieves them from the vector database
+* generates an answer using the LLM
+* shows the **source text from the document**
 
 ---
 
-## 📜 License
-This project is **open-source** under the GPL-3.0 License.
+# 📌 Future Improvements
+
+* Conversation memory
+* Document highlighting in PDF viewer
+* Deployment on Streamlit Cloud
+* Support for Word, CSV, and websites
+* Voice-based queries
 
 ---
 
-## 👨‍💻 Author
-Developed by [Shubham Mandowara](https://github.com/shubhammandowara). Contributions are welcome! 😊🚀
+# 👨‍💻 Author
+
+**Harsh Bhardwaj**
+
+AI / Software Development Enthusiast
+
+---
+
+# ⭐ Support
+
+If you find this project useful, consider **starring the repository** ⭐
